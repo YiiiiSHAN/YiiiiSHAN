@@ -59,3 +59,15 @@ for(const [status,message] of [[403,'请求受限'],[404,'没有找到'],[409,'�
  })
 }
 
+
+test('snapshot works without a GitHub request and marks partial data',()=>{
+ scope.fetch=()=>{throw Error('network used')}
+ fields.budget.value=8000;fields.ratio.value=3
+ fields.example.onclick()
+ assert.equal(run('sampleMode && partial'),true)
+ assert.equal(run('files.length'),12)
+ assert.match(fields.msg.textContent,/快照/)
+ assert.equal(fields.report.hidden,false)
+ fields.q.value='history_probe.py';fields.fit.onclick()
+ assert.equal(run('[...selected][0].path'),'history_probe.py')
+})

@@ -18,6 +18,7 @@ progress{width:100%;height:14px;accent-color:#098278}article{padding:9px 0;borde
 <section><label for="repo">公开 GitHub 仓库</label>
 <form id="form"><input id="repo" value="Aider-AI/aider" required autocapitalize="off" spellcheck="false"><button id="run">分析仓库</button></form>
 <small>输入作者/仓库名或完整仓库链接。请求最新提交元数据、目录和文件大小，无需密钥。</small>
+<p><button id="example" type="button">试用离线示例</button> <small>不消耗 API 配额</small></p>
 <p id="msg" role="status"></p></section>
 <section id="report" hidden><b id="head"></b><p id="info"></p>
 <div class="row"><label>预算 <input type="number" id="budget" min="1" max="10000000" value="8000"> token</label>
@@ -79,8 +80,73 @@ function fit(){
  for(const f of filter()){const n=cost(f);if(n<=left){selected.add(f);left-=n}}
  render()
 }
+const exampleFiles=[
+ {
+  "path": ".github/workflows/accessibility.yml",
+  "size": 560
+ },
+ {
+  "path": ".github/workflows/browser-checks.yml",
+  "size": 663
+ },
+ {
+  "path": ".github/workflows/context-checks.yml",
+  "size": 439
+ },
+ {
+  "path": ".github/workflows/reproduce.yml",
+  "size": 700
+ },
+ {
+  "path": "docs/accessibility.test.cjs",
+  "size": 2895
+ },
+ {
+  "path": "docs/browser.test.cjs",
+  "size": 2488
+ },
+ {
+  "path": "docs/context.html",
+  "size": 8819
+ },
+ {
+  "path": "docs/context.test.mjs",
+  "size": 4027
+ },
+ {
+  "path": "docs/index.html",
+  "size": 3137
+ },
+ {
+  "path": "history_probe.py",
+  "size": 2012
+ },
+ {
+  "path": "history.md",
+  "size": 3410
+ },
+ {
+  "path": "README.md",
+  "size": 1706
+ }
+]
+let sampleMode=false
+function displayTree(data,sample){
+ sampleMode=sample
+ partial=!!data.truncated;files=data.tree.filter(eligible).sort((a,b)=>rank(a.path)-rank(b.path)||a.size-b.size||a.path.localeCompare(b.path))
+ $('msg').textContent=partial?(sample?'示例快照 · 仅含 12 个文件，未请求 GitHub。':'目录被 GitHub 截断，以下仅统计返回部分。'):''
+ $('head').textContent=repo+' · '+sha.slice(0,7)
+ $('info').textContent=fmt(files.length)+' 个候选文件，共 '+fmt(files.reduce((n,f)=>n+f.size,0))+' 字节'
+ $('q').value='';$('report').hidden=false;fit()
+}
+$('example').onclick=()=>{
+ repo='YiiiiSHAN/YiiiiSHAN'
+ sha='5c1a6c7e21219c2fce65782f411153168b743264'
+ $('repo').value=repo
+ displayTree({truncated:true,tree:exampleFiles.map(f=>({...f,type:'blob'}))},true)
+}
 $('form').onsubmit=async e=>{
- e.preventDefault();$('report').hidden=true;$('run').disabled=true;$('repo').disabled=true
+ e.preventDefault();$('report').hidden=true;$('example').disabled=true;$('run').disabled=true;$('repo').disabled=true
  try{
  repo=parse($('repo').value);$('msg').textContent='正在读取默认分支…'
  const api=async path=>{
@@ -91,18 +157,14 @@ $('form').onsubmit=async e=>{
  if(!commit)throw Error('仓库可能为空。')
  sha=commit.sha
  const data=await api('/git/trees/'+commit.commit.tree.sha+'?recursive=1')
- partial=data.truncated;files=data.tree.filter(eligible).sort((a,b)=>rank(a.path)-rank(b.path)||a.size-b.size||a.path.localeCompare(b.path))
- $('msg').textContent=partial?'目录被 GitHub 截断，以下仅统计返回部分。':''
- $('head').textContent=repo+' · '+sha.slice(0,7)
- $('info').textContent=fmt(files.length)+' 个候选文件，共 '+fmt(files.reduce((n,f)=>n+f.size,0))+' 字节'
- $('q').value='';$('report').hidden=false;fit()
+ displayTree(data,false)
  }catch(err){$('msg').textContent=err instanceof TypeError||err.name==='TimeoutError'?'请求失败，请检查 GitHub API 网络连接后重试。':err.message}
- finally{$('run').disabled=false;$('repo').disabled=false}
+ finally{$('example').disabled=false;$('run').disabled=false;$('repo').disabled=false}
 }
 $('q').oninput=render;$('ratio').onchange=render;$('budget').oninput=stats;$('fit').onclick=fit
 $('clear').onclick=()=>{selected.clear();render()}
 $('save').onclick=()=>{
- const a=document.createElement('a'),data={repo,sha,partial,budget:limit(),bytesPerToken:Number($('ratio').value),files:[...selected].map(f=>({path:f.path,bytes:f.size,estimatedTokens:cost(f)}))}
+ const a=document.createElement('a'),data={repo,sha,partial,sample:sampleMode,budget:limit(),bytesPerToken:Number($('ratio').value),files:[...selected].map(f=>({path:f.path,bytes:f.size,estimatedTokens:cost(f)}))}
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=repo.split('/')[1]+'-context.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 </script></html>
