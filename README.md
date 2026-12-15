@@ -2,14 +2,14 @@
 
 <p align="center">关注编程智能体如何读懂代码、记住上下文。</p>
 
-<p align="center">
-  <a href="https://github.com/YiiiiSHAN?tab=repositories">仓库</a>　·　<a href="https://github.com/YiiiiSHAN?tab=stars">收藏</a>
-</p>
+<p align="center"><a href="https://yiiiishan.github.io/YiiiiSHAN/">实验室</a>　·　<a href="https://github.com/YiiiiSHAN?tab=repositories">仓库</a>　·　<a href="https://github.com/YiiiiSHAN?tab=stars">收藏</a></p>
 
-#### 实验笔记 · Aider
+#### [仓库上下文分析器 ↗](https://yiiiishan.github.io/YiiiiSHAN/context.html)　[![自动测试](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/context-checks.yml/badge.svg)](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/context-checks.yml)
 
-[最后一轮对话，什么时候会被压缩？](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history.md)
+输入公开仓库，按 token 预算筛选文件，导出带提交版本的清单。无需密钥。
 
-模拟预算为 100 个 token 时，最后一轮能否保留原文，还取决于问答各占多少。
+#### [最后一轮对话，什么时候会被压缩？](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history.md)
 
-[复现脚本](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history_probe.py) · Python 3.9+ · 5 组测试
+用 Aider 的切分逻辑，看看一个 token 如何改变整轮对话的去留。
+
+[交互演示](https://yiiiishan.github.io/YiiiiSHAN/#cost)　·　[复现脚本](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history_probe.py)
