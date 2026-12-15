@@ -18,6 +18,7 @@ async function main(){
    async function audit(label){
     const report=await p.evaluate(()=>axe.run())
     console.log(label,width,report.passes.length,'rules passed,',report.incomplete.length,'need review')
+    for(const v of report.incomplete)console.log('Review',v.id,v.nodes[0].target,v.nodes[0].failureSummary)
     for(const v of report.violations)console.log(v.id,v.nodes[0].failureSummary,v.nodes[0].target)
     if(report.violations.length)process.exitCode=1
    }
@@ -38,3 +39,4 @@ async function main(){
  }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})
+
