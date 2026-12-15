@@ -6,7 +6,8 @@
   <a href="https://github.com/YiiiiSHAN?tab=repositories">仓库</a>　·　<a href="https://github.com/YiiiiSHAN?tab=stars">收藏</a>
 </p>
 
-#### 源码阅读 · Aider
+#### 实验笔记 · Aider
 
-[仓库地图](https://github.com/Aider-AI/aider/blob/main/aider/repomap.py)　一个仓库有上千个文件，模型先看哪些？  
-[对话压缩](https://github.com/Aider-AI/aider/blob/main/aider/history.py)　对话太长时，哪些内容会被保留？
+[最后一轮对话，什么时候会被压缩？](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history.md)
+
+在 100 个 token 的模拟预算下，问答合计 50 还能保留原文，回答单独达到 50 却会触发整轮压缩。 [复现 5 组测试](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history_probe.py)
