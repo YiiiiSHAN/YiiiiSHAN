@@ -1,0 +1,19 @@
+name: Accessibility
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/accessibility.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  accessibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1 axe-core@4.10.3
+      - run: ./node_modules/.bin/playwright install --with-deps chromium
+      - run: node docs/accessibility.test.cjs
