@@ -44,3 +44,20 @@ python3 history_probe.py /path/to/aider/history.py
 **范围**　这是构造的边界测试。真实分词、摘要质量、上下文窗口和递归压缩都会影响实际结果。原文未保留不代表信息一定丢失，也不足以判定存在缺陷。
 
 由 AI 辅助编写与测试。上游源码归 [Aider](https://github.com/Aider-AI/aider/tree/v0.86.1) 项目所有。
+
+
+## 如何判断复现成功
+
+离线运行前，先保存 [v0.86.1 的原始文件](https://raw.githubusercontent.com/Aider-AI/aider/v0.86.1/aider/history.py) 为 `history.py`，与脚本放在同一目录。运行 `python3 history_probe.py history.py`。
+
+预期输出如下，五行都出现且退出码为 0 才表示全部通过。
+
+```text
+last pair = 1 + 48 | verbatim IDs = ['7', '8']
+last pair = 1 + 49 | verbatim IDs = ['7', '8']
+last pair = 1 + 50 | verbatim IDs = []
+last pair = 1 + 51 | verbatim IDs = []
+last pair = 25 + 25 | verbatim IDs = ['7', '8']
+```
+
+如果出现 `Unexpected source`，请确认下载的是原始 Python 文件、版本为 v0.86.1，并检查编辑器是否把 LF 转成了 CRLF。请保留哈希校验，脚本会执行源文件中的类定义。
