@@ -10,4 +10,6 @@
 
 [最后一轮对话，什么时候会被压缩？](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history.md)
 
-在 100 个 token 的模拟预算下，问答合计 50 还能保留原文，回答单独达到 50 却会触发整轮压缩。 [复现 5 组测试](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history_probe.py)
+模拟预算为 100 个 token 时，最后一轮能否保留原文，还取决于问答各占多少。
+
+[复现脚本](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history_probe.py) · Python 3.9+ · 5 组测试
