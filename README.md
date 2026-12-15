@@ -1,4 +1,4 @@
-<h2 align="center">Yishan</h2>
+<img src="./yishan.svg" width="100%" alt="Yishan">
 
 <p align="center">关注编程智能体如何读懂代码、记住上下文。</p>
 
