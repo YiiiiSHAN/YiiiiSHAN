@@ -12,9 +12,9 @@ button,summary{cursor:pointer}button{background:#095d5d;color:white;border:none}
 #repo{flex:1 1 240px;min-width:0}#q{width:100%;margin:14px 0}#budget{width:100px}#msg{color:#98401f}
 progress{width:100%;height:14px;accent-color:#098278}article{padding:9px 0;border-bottom:1px solid #eee;display:grid;grid-template-columns:26px 1fr auto;gap:4px;font-size:14px}article input{width:18px;height:18px;accent-color:teal}
 #list{max-height:400px;overflow:auto}#stats{font-weight:650}details{margin-top:20px}footer{margin:28px 0;font-size:14px}
-</style>
-<nav><a href="./">← Yishan 实验笔记</a><a href="https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/docs/context.html">查看源码 ↗</a></nav>
-<header><h1>仓库上下文分析器</h1>给编程助手一份精简的文件清单。</header>
+:focus-visible{outline:3px solid #a13a16;outline-offset:3px}button,select{min-height:44px}article input{width:24px;height:24px}input,select{border-color:#607f7b}#list{padding:5px}.skip{position:absolute;left:-9999px}.skip:focus{position:static}</style>
+<a class="skip" href="#main">跳至正文</a><nav><a href="./">← Yishan 实验笔记</a><a href="https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/docs/context.html">查看源码 ↗</a></nav>
+<header><h1>仓库上下文分析器</h1>给编程助手一份精简的文件清单。</header><main id="main" tabindex="-1">
 <section><label for="repo">公开 GitHub 仓库</label>
 <form id="form"><input id="repo" value="Aider-AI/aider" required autocapitalize="off" spellcheck="false"><button id="run">分析仓库</button></form>
 <small>输入作者/仓库名或完整仓库链接。请求最新提交元数据、目录和文件大小，无需密钥。</small>
@@ -25,11 +25,11 @@ progress{width:100%;height:14px;accent-color:#098278}article{padding:9px 0;borde
 <input type="search" id="q" placeholder="按路径筛选，例如 history 或 tests/" aria-label="筛选路径">
 <div class="row"><button id="fit">按预算选取</button><button id="clear">清空选择</button><button id="save">导出清单</button></div>
 <p id="stats" aria-live="polite"></p><progress id="bar" aria-label="预算使用率" value="0" max="100"></progress>
-<small id="matches"></small><div id="list"></div></section>
+<small id="matches"></small><div id="list" role="region" tabindex="0" aria-label="候选文件列表"></div></section>
 <details open><summary>怎么算，哪些情况会低估？</summary>
 <p>按文件字节数除以选定比例，逐个向上取整。默认每 token 约 3 字节，仅用于规划。未计入对话、系统提示和工具调用，实际分词取决于模型与语言。</p>
 <p>按预算选取会重新选择匹配项，优先 README、AGENTS、入口和配置文件，其余按体积从小到大选择。仅纳入常见源码与文本后缀，跳过常见构建目录、依赖、压缩脚本和锁文件。导出的是路径清单，不含正文。</p></details>
-<footer>浏览器直接请求 GitHub REST API，仓库名会发给 GitHub。选择只保存在当前页面。<br><a href="https://github.com/YiiiiSHAN/YiiiiSHAN/issues">反馈问题</a></footer>
+</main><footer>浏览器直接请求 GitHub REST API，仓库名会发给 GitHub。选择只保存在当前页面。<br><a href="https://github.com/YiiiiSHAN/YiiiiSHAN/issues">反馈问题</a></footer>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('zh-CN')
 let files=[],selected=new Set(),repo='',sha='',partial=false
@@ -106,4 +106,3 @@ $('save').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=repo.split('/')[1]+'-context.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 </script></html>
-
