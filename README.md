@@ -8,7 +8,7 @@
 
 输入公开仓库，按 token 预算筛选文件，导出带提交版本的清单。无需密钥。
 
-[![预算与筛选测试](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/context-checks.yml/badge.svg?branch=main)](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/context-checks.yml) [![浏览器兼容测试](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/browser-checks.yml/badge.svg?branch=main)](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/browser-checks.yml)
+[![预算与筛选测试](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/context-checks.yml/badge.svg?branch=main)](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/context-checks.yml) [![浏览器兼容测试](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/browser-checks.yml/badge.svg?branch=main)](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/browser-checks.yml) [![无障碍自动检查](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/accessibility.yml/badge.svg?branch=main)](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/accessibility.yml)
 
 #### [最后一轮对话，什么时候会被压缩？](https://github.com/YiiiiSHAN/YiiiiSHAN/blob/main/history.md)
 
