@@ -17,14 +17,14 @@ progress{width:100%;height:14px;accent-color:#098278}article{padding:9px 0;borde
 <header><h1>仓库上下文分析器</h1>给编程助手一份精简的文件清单。</header>
 <section><label for="repo">公开 GitHub 仓库</label>
 <form id="form"><input id="repo" value="Aider-AI/aider" required autocapitalize="off" spellcheck="false"><button id="run">分析仓库</button></form>
-<small>输入作者/仓库名或完整仓库链接。只读取公开目录和文件大小，无需密钥。</small>
+<small>输入作者/仓库名或完整仓库链接。请求最新提交元数据、目录和文件大小，无需密钥。</small>
 <p id="msg" role="status"></p></section>
 <section id="report" hidden><b id="head"></b><p id="info"></p>
 <div class="row"><label>预算 <input type="number" id="budget" min="1" max="10000000" value="8000"> token</label>
 <label>每 token <select id="ratio"><option>3</option><option>4</option><option>2</option></select> 字节</label></div>
 <input type="search" id="q" placeholder="按路径筛选，例如 history 或 tests/" aria-label="筛选路径">
 <div class="row"><button id="fit">按预算选取</button><button id="clear">清空选择</button><button id="save">导出清单</button></div>
-<p id="stats" aria-live="polite"></p><progress id="bar" value="0" max="100"></progress>
+<p id="stats" aria-live="polite"></p><progress id="bar" aria-label="预算使用率" value="0" max="100"></progress>
 <small id="matches"></small><div id="list"></div></section>
 <details open><summary>怎么算，哪些情况会低估？</summary>
 <p>按文件字节数除以选定比例，逐个向上取整。默认每 token 约 3 字节，仅用于规划。未计入对话、系统提示和工具调用，实际分词取决于模型与语言。</p>
@@ -45,21 +45,26 @@ function rank(p){
 }
 function eligible(x){
  return x.type==='blob'&&x.mode!=='120000'&&x.size>0&&
- !/(^|\/)(vendor|node_modules|dist|build|target|\.venv)\/|\.min\.|(?:^|\/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock|.*\.lock)$/i.test(x.path)&&
+ !/(^|\/)(vendor|node_modules|dist|build|target|\.venv)\/|\.min\.|(?:^|\/)(?:npm-shrinkwrap\.json|bun\.lockb|composer\.lock|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|.*\.lock)$/i.test(x.path)&&
  /(\.(py|js|jsx|mjs|cjs|ts|tsx|go|rs|java|c|cc|cpp|h|hpp|cs|swift|kt|rb|php|scala|vue|svelte|sh|sql|mdx?|rst|txt|json|toml|ya?ml|html|css|mod|dart|lua|zig|ex|r|ipynb)|(^|\/)(Dockerfile|Makefile|README))$/i.test(x.path)
 }
 const cost=f=>Math.ceil(f.size/Number($('ratio').value))
 const filter=()=>files.filter(f=>f.path.toLowerCase().includes($('q').value.trim().toLowerCase()))
-const limit=()=>Math.max(0,Math.floor(Number($('budget').value)))
+function limit(){
+ const n=Number($('budget').value)
+ return Number.isInteger(n)&&n>=1&&n<=10000000?n:0
+}
 function stats(){
  const n=[...selected].reduce((s,f)=>s+cost(f),0),b=limit()
  $('stats').textContent='已选 '+selected.size+' 个文件 · 约 '+fmt(n)+' token · '+(n>b?'超出 ':'剩余 ')+fmt(Math.abs(n-b))
  $('bar').value=b?100*n/b:0
- $('save').disabled=!selected.size
+ $('fit').disabled=!b
+ if(!b)$('stats').textContent='预算须为 1 至 10,000,000 的整数。'
+ $('save').disabled=!selected.size||!b||n>b
 }
 function render(){
  const matches=filter(),list=$('list');list.replaceChildren()
- $('matches').textContent='匹配 '+fmt(matches.length)+' 个文件，最多显示前 100 项。筛选保留已选项。'
+ $('matches').textContent='匹配 '+fmt(matches.length)+' 个文件，最多显示前 100 项。筛选保留已选项。超出预算请重新按预算选取。'
  for(const f of matches.slice(0,100)){
  const row=document.createElement('article'),check=document.createElement('input'),link=document.createElement('a'),num=document.createElement('small')
  check.type='checkbox';check.checked=selected.has(f);check.setAttribute('aria-label','选择 '+f.path)
@@ -82,7 +87,9 @@ $('form').onsubmit=async e=>{
  const r=await fetch('https://api.github.com/repos/'+repo+path,{credentials:'omit',signal:AbortSignal.timeout(20000)})
  if(!r.ok)throw Error(({403:'请求受限，请稍后重试。',429:'请求过于频繁，请稍后重试。',404:'没有找到公开仓库或默认分支。',409:'仓库可能为空。'})[r.status]||'GitHub 返回 '+r.status)
  return r.json()}
- const commit=await api('/commits?per_page=1').then(rows=>rows[0]);sha=commit.sha
+ const [commit]=await api('/commits?per_page=1')
+ if(!commit)throw Error('仓库可能为空。')
+ sha=commit.sha
  const data=await api('/git/trees/'+commit.commit.tree.sha+'?recursive=1')
  partial=data.truncated;files=data.tree.filter(eligible).sort((a,b)=>rank(a.path)-rank(b.path)||a.size-b.size||a.path.localeCompare(b.path))
  $('msg').textContent=partial?'目录被 GitHub 截断，以下仅统计返回部分。':''
@@ -99,3 +106,4 @@ $('save').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=repo.split('/')[1]+'-context.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 </script></html>
+
