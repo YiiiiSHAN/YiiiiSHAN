@@ -1,0 +1,23 @@
+name: Aider reproduction
+on:
+  push:
+    branches: [main]
+    paths: ['history_probe.py', 'history.md', '.github/workflows/reproduce.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Aider v0.86.1 and compare all five rows with the published note
+        run: |
+          python3 history_probe.py | tee /tmp/actual.txt
+          sed -n '/^last pair = /p' history.md > /tmp/expected.txt
+          test "$(wc -l < /tmp/expected.txt)" -eq 5
+          diff -u /tmp/expected.txt /tmp/actual.txt
+        shell: bash
