@@ -1,0 +1,23 @@
+name: Browser checks
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/browser-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - run: ./node_modules/.bin/playwright install --with-deps ${{ matrix.engine }}
+      - run: node docs/browser.test.cjs ${{ matrix.engine }}
