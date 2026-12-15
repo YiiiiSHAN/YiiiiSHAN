@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 172" width="1000" height="172">
+<clipPath id="frame"><rect width="1000" height="172" rx="16"/></clipPath>
+<g clip-path="url(#frame)">
+<rect width="1000" height="172" fill="#fff0d6"/>
+<circle cx="722" cy="65" r="34" fill="#e93b13"/>
+<path fill="#89b4a4" d="M300 172 Q460 153 551 110 T715 100 L880 172"/>
+<path fill="#348f88" d="M420 172 Q510 148 580 143 T811 70 T1010 80 V172"/>
+<path fill="#136c72" d="M530 172 Q661 141 760 119 T940 62 T1010 52 V172"/>
+<path fill="#043e50" d="M690 172 Q800 160 867 122 T1020 75 V172"/>
+<g fill="none" stroke="#fff0d6" stroke-width="1.3" opacity=".55">
+<path d="M550 172 Q700 144 780 119 T960 61 T1100 65"/>
+<path d="M605 172 Q730 145 800 120 T980 62 T1100 75"/>
+<path d="M675 172 Q760 152 820 124 T1000 65"/>
+</g>
+<text x="54" y="108" font-family="Georgia,DejaVu Serif,serif" font-size="74" fill="#043e50">Yishan</text>
+</g></svg>
