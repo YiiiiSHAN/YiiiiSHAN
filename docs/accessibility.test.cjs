@@ -34,6 +34,24 @@ async function main(){
    await p.click('#run')
    await p.waitForSelector('#report')
    await audit('results')
+   // axe cannot measure a link clipped at the edge of the scroll port.
+   // Bring each row into view and check contrast against its opaque ancestor.
+   const minimum=await p.locator('article a').evaluateAll(links=>{
+    function luminance(rgb){
+     const [r,g,b]=rgb.match(/[0-9.]+/g).slice(0,3).map(n=>Number(n)/255).map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4)
+     return .2126*r+.7152*g+.0722*b
+    }
+    return Math.min(...links.map(a=>{
+     a.scrollIntoView({block:'center'})
+     let e=a
+     while(e && getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')e=e.parentElement
+     if(!e)throw Error('Missing background')
+     const x=luminance(getComputedStyle(a).color), y=luminance(getComputedStyle(e).backgroundColor)
+     return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)
+    }))
+   })
+   console.log(width,'minimum result link contrast',minimum)
+   assert.ok(Number.isFinite(minimum)&&minimum>=4.5)
    await p.close()
   }
  }finally{await browser.close()}
