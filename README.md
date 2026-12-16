@@ -6,7 +6,7 @@
 
 #### [仓库上下文分析器 ↗](https://yiiiishan.github.io/YiiiiSHAN/context.html)
 
-输入公开仓库，按 token 预算筛选文件，导出带提交版本的清单。无需密钥。
+按估算的 token 预算筛选公开仓库文件，导出带提交版本的路径清单，不含文件正文。无需密钥，可先试用离线示例。
 
 [![预算与筛选测试](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/context-checks.yml/badge.svg?branch=main)](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/context-checks.yml) [![浏览器兼容测试](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/browser-checks.yml/badge.svg?branch=main)](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/browser-checks.yml) [![无障碍自动检查](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/accessibility.yml/badge.svg?branch=main)](https://github.com/YiiiiSHAN/YiiiiSHAN/actions/workflows/accessibility.yml)
 
